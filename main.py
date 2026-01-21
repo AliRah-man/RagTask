@@ -1,8 +1,3 @@
-"""
-FastAPI Backend for RAG System
-Provides POST /api/query endpoint for question answering
-"""
-
 import os
 from typing import List
 from dotenv import load_dotenv
@@ -21,14 +16,14 @@ CHROMA_PATH = "./chroma_db"
 TOP_K = 5
 SIMILARITY_THRESHOLD = 0.3
 
-# Initialize FastAPI app
+
 app = FastAPI(
     title="RAG API",
     description="Retrieval-Augmented Generation API for AI Knowledge Base",
     version="1.0.0"
 )
 
-# Add CORS middleware
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -37,7 +32,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Pydantic models
+
 class QueryRequest(BaseModel):
     question: str
 
@@ -52,7 +47,7 @@ class QueryResponse(BaseModel):
     sources: List[Source]
 
 
-# Strict grounding prompt
+
 SYSTEM_PROMPT = """You are a helpful assistant. Answer the question using ONLY the following context. 
 If the answer is not in the context, say 'Not enough information in the knowledge base.' 
 Do not use outside knowledge.

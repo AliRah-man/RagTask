@@ -119,16 +119,16 @@ if submit_button:
                         
                 elif response.status_code == 400:
                     error_detail = response.json().get("detail", "Invalid request")
-                    st.error(f"⚠️ {error_detail}")
+                    st.error(f" {error_detail}")
                 else:
-                    st.error(f"❌ Server error: {response.status_code}")
+                    st.error(f" Server error: {response.status_code}")
                     
             except requests.exceptions.ConnectionError:
-                st.error("❌ Cannot connect to the API server. Please make sure the backend is running (uvicorn main:app --port 8000)")
+                st.error(" Cannot connect to the API server. Please make sure the backend is running (uvicorn main:app --port 8000)")
             except requests.exceptions.Timeout:
-                st.error("⏱️ Request timed out. Please try again.")
+                st.error("⏱ Request timed out. Please try again.")
             except Exception as e:
-                st.error(f"❌ An error occurred: {str(e)}")
+                st.error(f" An error occurred: {str(e)}")
 
 # Footer with info
 st.markdown("---")
